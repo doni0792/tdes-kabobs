@@ -107,6 +107,9 @@ if errorlevel 1 git config user.email "tdes-deploy@users.noreply.github.com"
 :gitpush
 git add -A
 git commit -m "TDES update %DATE% %TIME:~0,5%" >nul 2>&1
+rem gabungkan dulu isi GitHub yang mungkin dibuat dari folder/komputer lain (file di folder ini diutamakan)
+git fetch origin main >nul 2>&1
+if not errorlevel 1 git merge origin/main --allow-unrelated-histories -X ours -m "Gabung riwayat GitHub" >nul 2>&1
 git push -u origin main
 if errorlevel 1 goto :gitfail
 echo [OK] Web app ter-upload ke GitHub. Halaman diperbarui dalam 1-2 menit.
