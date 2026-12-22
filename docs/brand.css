@@ -1,0 +1,218 @@
+/* =====================================================================
+ * TDES · Brand theme Kabobs Premium Kebab
+ * Palet resmi: Merah #D82C27 · Charcoal #383838 · Hijau #47AF48 · Kuning #FDC90A · Putih
+ * Gaya: bersih, putih-krem (tortilla), aksen merah tegas, garis charcoal ala logo,
+ *       titik-titik tortilla & daun sebagai ornamen.
+ * ===================================================================== */
+:root{
+  --red:#D82C27; --red-d:#B8221D; --red-l:#FDEDEC; --red-50:#FFF6F5;
+  --ink:#383838; --ink-2:#383838; --ink-3:#262626;
+  --green:#47AF48; --green-d:#2F8A31; --green-l:#EAF6EA;
+  --yellow:#FDC90A; --yellow-d:#B98F00; --yellow-l:#FFF7D6;
+  --bg:#FAF7F2; --cream:#FFF9EE; --line:#ECE7DF;
+  --radius:16px; --radius-sm:10px;
+  --shadow:0 1px 2px rgba(56,56,56,.05),0 6px 18px rgba(56,56,56,.06);
+  --pop:4px 4px 0 #383838;
+}
+html,body{background:var(--bg)}
+::selection{background:var(--yellow);color:var(--ink)}
+h1,h2,h3,h4{color:var(--ink-3)}
+
+/* ---------- strip tiga warna khas Kabobs ---------- */
+.k-stripe{height:4px;background:linear-gradient(90deg,var(--red) 0 60%,var(--yellow) 60% 80%,var(--green) 80%)}
+
+/* ---------- Sidebar ---------- */
+.sidebar{background:#383838;color:#E8E8E8;border-right:0}
+.sidebar:after{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--red) 0 60%,var(--yellow) 60% 80%,var(--green) 80%)}
+.sb-head{padding:20px 16px 14px;border-bottom:1px solid rgba(255,255,255,.07)}
+.sb-logo{background:transparent;padding:0;border-radius:0}
+.sb-logo img{height:44px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.sb-title b{font-size:16px;letter-spacing:1.5px}
+.sb-title span{color:#B8B8B8}
+.sb-group-h{color:#A9A9A9;font-weight:600;letter-spacing:1.2px}
+.sb-group-h .no{color:var(--yellow);font-weight:700}
+.sb-item{color:#E2E2E2;border-radius:10px;font-weight:500}
+.sb-item:hover{background:rgba(255,255,255,.07);color:#fff}
+.sb-item.active{background:var(--red);color:#fff;box-shadow:0 6px 16px rgba(216,44,39,.35)}
+.sb-item.active:before{display:none}
+.sb-item.active svg{opacity:1}
+.sb-sub{position:relative;padding-left:22px;margin:2px 0 6px}
+.sb-sub:before{content:'';position:absolute;left:19px;top:4px;bottom:4px;width:2px;background:rgba(255,255,255,.1);border-radius:2px}
+.sb-sub .sb-item{color:#CFCFCF;padding:7px 10px 7px 16px}
+.sb-sub .sb-item.active{background:rgba(255,255,255,.07);color:var(--yellow);box-shadow:none;font-weight:600}
+.sb-sub .sb-item.active:after{content:'';position:absolute;left:-5px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--yellow)}
+.sb-item .soon{background:rgba(253,201,10,.16);color:var(--yellow)}
+.sb-foot{border-top:1px solid rgba(255,255,255,.07);color:#9E9E9E;display:flex;align-items:center;gap:8px}
+.sb-foot:before{content:'';width:22px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--red) 0 33%,var(--yellow) 33% 66%,var(--green) 66%)}
+body.sb-mini .sb-logo img{height:34px}
+
+/* ---------- Topbar & header halaman ---------- */
+.topbar{background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.crumbs b{color:var(--red)}
+.avatar{background:var(--red);box-shadow:0 0 0 3px var(--red-l)}
+.page-h h1{font-size:24px;font-weight:700;letter-spacing:-.2px;position:relative;padding-bottom:8px}
+.page-h h1:after{content:'';position:absolute;left:0;bottom:0;width:42px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--red) 0 60%,var(--yellow) 60% 80%,var(--green) 80%)}
+.page-h p{color:#6E6A64}
+
+/* ---------- Kartu, tabel, tab ---------- */
+.card{border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--radius)}
+.card-h h3{font-weight:700}
+.tbl-wrap{border-color:var(--line);border-radius:12px}
+.tbl th{background:var(--cream);color:#5A554E;text-transform:uppercase;font-size:11px;letter-spacing:.5px;border-bottom:1px solid var(--line)}
+.tbl td{border-bottom-color:#F3EFE8}
+.tbl tr.click:hover td{background:var(--red-50)}
+.tabs{border-bottom:1px solid var(--line);gap:2px}
+.tab{font-weight:600;color:#7A756E;border-bottom-width:3px;border-radius:8px 8px 0 0}
+.tab:hover{color:var(--ink);background:rgba(56,56,56,.03)}
+.tab.active{color:var(--red);border-color:var(--red)}
+.subnav a{border-color:var(--line);font-weight:600}
+.subnav a:hover{border-color:var(--red);color:var(--red)}
+.subnav a.active{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 4px 12px rgba(216,44,39,.25)}
+.section-t{color:#8A847B}
+
+/* ---------- Tombol & input ---------- */
+.btn{border-radius:11px;font-weight:600;letter-spacing:.1px}
+.btn.primary{background:var(--red);box-shadow:0 4px 12px rgba(216,44,39,.25)}
+.btn.primary:hover{background:var(--red-d);transform:translateY(-1px)}
+.btn.dark{background:var(--ink)}
+.btn.dark:hover{background:#262626}
+.btn.outline{border:1.5px solid #D8D2C8;color:var(--ink)}
+.btn.outline:hover{border-color:var(--ink)}
+.btn.danger{border:1.5px solid #F2C2BF}
+.btn.danger:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.input,select.input,textarea.input{border:1.5px solid #E2DCD2;border-radius:11px}
+.input:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(216,44,39,.1)}
+
+/* ---------- Chip status ---------- */
+.chip{font-weight:600}
+.chip.done,.chip.ok{background:var(--green-l);color:var(--green-d)}
+.chip.prog{background:var(--yellow-l);color:#7A5E00}
+.chip.over,.chip.bad{background:var(--red-l);color:var(--red-d)}
+.chip.ns{background:#F1EEE9;color:#6E6A64}
+.info-box{background:var(--yellow-l);color:#5E4A00;border-left:4px solid var(--yellow)}
+.ok-box{background:var(--green-l);color:#1E6A20;border-left:4px solid var(--green)}
+.err-box{background:var(--red-l);color:var(--red-d);border-left:4px solid var(--red)}
+
+/* ---------- KPI ---------- */
+.kpi{border:1px solid var(--line);border-radius:var(--radius)}
+.kpi:before{left:0;right:0;top:0;bottom:auto;width:auto;height:4px}
+.kpi .k-v{font-weight:800;color:var(--ink)}
+.kpi.red .k-v{color:var(--red)}
+.bar{background:#F1EDE6}
+
+/* ---------- Hero (dashboard) ---------- */
+.hero{background:var(--red);border-radius:22px;padding:26px 28px;box-shadow:0 14px 30px rgba(216,44,39,.22)}
+.hero:before{content:'';position:absolute;inset:0;background:
+  radial-gradient(circle at 88% 18%,rgba(253,201,10,.9) 0 7px,transparent 8px),
+  radial-gradient(circle at 93% 34%,rgba(253,201,10,.9) 0 5px,transparent 6px),
+  radial-gradient(circle at 82% 30%,rgba(253,201,10,.9) 0 4px,transparent 5px),
+  radial-gradient(circle at 100% 100%,rgba(71,175,72,.55) 0 90px,transparent 91px),
+  radial-gradient(circle at 76% 120%,rgba(253,201,10,.45) 0 70px,transparent 71px);pointer-events:none}
+.hero:after{content:'';position:absolute;right:26px;top:50%;width:120px;height:120px;margin-top:-60px;background:url(img/mark.png) center/contain no-repeat;opacity:.95;filter:drop-shadow(0 6px 10px rgba(0,0,0,.2))}
+.hero .blob{display:none}
+.hero h2{font-size:23px;font-weight:700}
+.hero p{color:rgba(255,255,255,.88)}
+.hero .hero-row{padding-right:140px}
+.hero .live{background:rgba(255,255,255,.18);color:#fff}
+@media(max-width:760px){.hero:after{width:70px;height:70px;right:14px;top:22px;margin-top:0}.hero .hero-row{padding-right:70px}}
+
+/* ---------- Akses cepat ---------- */
+.mod{border:1.5px solid var(--line);border-radius:16px;padding:16px}
+.mod:hover{border-color:var(--ink);box-shadow:var(--pop);transform:translate(-2px,-2px)}
+.mod-ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--red-l);color:var(--red);margin-bottom:10px}
+.mod-ic svg{width:20px;height:20px}
+.mod-grid .mod:nth-child(4n+2) .mod-ic{background:var(--green-l);color:var(--green-d)}
+.mod-grid .mod:nth-child(4n+3) .mod-ic{background:var(--yellow-l);color:#8A6A00}
+.mod-grid .mod:nth-child(4n+4) .mod-ic{background:#EDEDED;color:var(--ink)}
+.mod h4{font-size:14px;font-weight:700}
+.soon-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.soon-row .b{margin-right:4px;color:#8A847B}
+.soon-chip{font-size:11.5px;padding:4px 10px;border-radius:999px;background:var(--yellow-l);color:#7A5E00;cursor:pointer;font-weight:500}
+.soon-chip:hover{background:var(--yellow);color:var(--ink)}
+
+/* ---------- Modal ---------- */
+.modal{border-radius:20px;overflow:hidden}
+.modal-h{border-bottom:1px solid var(--line);background:linear-gradient(#fff,#FFFCF7)}
+.modal-h h3{font-weight:700}
+.modal-f{border-top:1px solid var(--line);background:#FFFCF7}
+
+/* =====================================================================
+ * LANDING / LOGIN
+ * ===================================================================== */
+.k-login{min-height:100vh;display:grid;grid-template-columns:1.15fr 1fr;background:var(--bg)}
+.k-hero{position:relative;overflow:hidden;background:var(--red);color:#fff;padding:44px 56px;display:flex;flex-direction:column;justify-content:space-between}
+.k-hero .dots{position:absolute;inset:0;pointer-events:none;opacity:.9;background:
+  radial-gradient(circle,rgba(253,201,10,.95) 0 5px,transparent 6px) 0 0/90px 90px,
+  radial-gradient(circle,rgba(255,255,255,.08) 0 3px,transparent 4px) 45px 45px/90px 90px}
+.k-hero .dots{-webkit-mask:linear-gradient(115deg,transparent 45%,#000 75%);mask:linear-gradient(115deg,transparent 45%,#000 75%)}
+.k-hero .leaf{position:absolute;border-radius:50% 50% 50% 0;background:var(--green);opacity:.95}
+.k-hero .l1{width:220px;height:220px;right:-70px;bottom:-60px;transform:rotate(-30deg)}
+.k-hero .l2{width:120px;height:120px;right:120px;bottom:-70px;background:var(--yellow);border-radius:50%}
+.k-hero .l3{width:70px;height:70px;right:40px;top:120px;background:rgba(255,255,255,.14);border-radius:50%}
+.k-hero .top{position:relative;z-index:1}
+.k-badge{display:inline-block;background:#fff;border-radius:22px;padding:14px 18px;box-shadow:6px 6px 0 #383838;border:2.5px solid #383838}
+.k-badge img{height:84px;display:block}
+.k-hero h1{color:#fff;font-size:42px;line-height:1.12;font-weight:800;margin:34px 0 0;max-width:560px;letter-spacing:-.5px}
+.k-hero h1 span{display:inline-block;background:var(--yellow);color:var(--ink);padding:0 10px;border-radius:10px;transform:rotate(-1.5deg)}
+.k-hero .lead{font-size:16px;margin-top:14px;color:rgba(255,255,255,.92);max-width:480px}
+.k-feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px;max-width:560px;position:relative;z-index:1}
+.k-feat{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.22);border-radius:16px;padding:12px 14px;backdrop-filter:blur(4px)}
+.k-feat i{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none;background:#fff;color:var(--red)}
+.k-feat:nth-child(2) i{color:var(--green-d)}.k-feat:nth-child(3) i{color:#B88A00}.k-feat:nth-child(4) i{color:var(--ink)}
+.k-feat svg{width:18px;height:18px}
+.k-feat b{display:block;font-size:13.5px}.k-feat span{font-size:12px;color:rgba(255,255,255,.85)}
+.k-hero .foot{position:relative;z-index:1;font-size:12px;color:rgba(255,255,255,.85);display:flex;gap:10px;align-items:center}
+.k-hero .foot:before{content:'';width:34px;height:8px;border-radius:4px;background:linear-gradient(90deg,#fff 0 33%,var(--yellow) 33% 66%,var(--green) 66%)}
+.k-panel{display:flex;align-items:center;justify-content:center;padding:32px;position:relative}
+.k-card{width:100%;max-width:420px;background:#fff;border:2.5px solid #383838;border-radius:24px;padding:30px 28px;box-shadow:8px 8px 0 #383838}
+.k-card .mark{width:58px;height:58px;border-radius:16px;background:var(--red-l);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.k-card .mark img{width:44px;height:44px}
+.k-card h2{font-size:26px;font-weight:800}
+.k-card .sub{color:#6E6A64;margin:6px 0 22px}
+.k-card .input{padding:12px 14px;font-size:15px}
+.k-help{margin-top:18px;font-size:12px;color:#8A847B;text-align:center}
+@media(max-width:900px){
+  .k-login{grid-template-columns:1fr}
+  .k-hero{padding:26px 22px 30px;min-height:auto}
+  .k-badge{padding:8px 12px;border-radius:16px;box-shadow:4px 4px 0 #383838}.k-badge img{height:52px}
+  .k-hero h1{font-size:26px;margin-top:18px}.k-hero .lead{font-size:13.5px}
+  .k-feats,.k-hero .foot{display:none}
+  .k-hero .l1{width:130px;height:130px}.k-hero .l2{display:none}
+  .k-panel{padding:0 16px 30px;margin-top:-18px;align-items:flex-start}
+  .k-card{padding:24px 20px;box-shadow:5px 5px 0 #383838}
+}
+
+/* =====================================================================
+ * HALAMAN PESERTA (HP)
+ * ===================================================================== */
+.ptop{background:var(--red);padding:18px 18px 60px;border-radius:0 0 28px 28px;overflow:hidden}
+.ptop:before{content:'';position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(circle at 70% 78%,var(--yellow) 0 6px,transparent 7px),
+  radial-gradient(circle at 77% 88%,var(--yellow) 0 4px,transparent 5px),
+  radial-gradient(circle at 64% 90%,var(--yellow) 0 3px,transparent 4px),
+  radial-gradient(circle at 104% 110%,var(--green) 0 70px,transparent 71px)}
+.ptop>*{position:relative}
+.ptop .logo{background:#fff;border-radius:12px;padding:4px 8px;border:2px solid #383838;box-shadow:3px 3px 0 #383838}
+.ptop .logo img{height:30px}
+.ptop .hi{color:rgba(255,255,255,.9)}
+.ptop .xs{color:rgba(255,255,255,.8)!important}
+.ptop .avatar{background:#fff;color:var(--red);box-shadow:0 0 0 3px rgba(255,255,255,.3)}
+.pcard{border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 26px rgba(56,56,56,.08)}
+.mat{border:1.5px solid var(--line);border-radius:18px;position:relative;overflow:hidden}
+.mat:before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--red)}
+.mat.done:before{background:var(--green)}
+.mat.locked:before{background:#D8D2C8}
+.mat .ic{background:var(--red-l);color:var(--red);border-radius:14px}
+.mat.locked .ic{background:#F1EEE9;color:#9A948B}
+.bnav{border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(56,56,56,.06)}
+.bnav a.active{color:var(--red);font-weight:700}
+.bnav a.active svg{background:var(--red-l);border-radius:10px;padding:3px;width:30px;height:27px}
+
+/* ---------- Wizard & viewer menyesuaikan palet ---------- */
+.wz-n{box-shadow:3px 3px 0 #383838;border:2px solid #383838}
+.wz-item{border-color:var(--line)}
+.wz-drop{background:var(--cream);border-color:#DCCFB8}
+.sv{background:#F3EFE8}
+
+/* sidebar sudah menampilkan sub-menu → pil navigasi di halaman hanya untuk layar kecil / sidebar diciutkan */
+@media(min-width:1025px){body:not(.sb-mini) .subnav{display:none}}
