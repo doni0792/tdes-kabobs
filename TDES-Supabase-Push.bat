@@ -84,18 +84,22 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "tools\tdes-helper.ps1" conf
 if errorlevel 1 goto :cfgfail
 where git >nul 2>&1
 if errorlevel 1 goto :nogit
-if exist ".git" goto :gitpush
-set "REPO="
-if exist "github-repo.txt" set /p REPO=<github-repo.txt
-if not "%REPO%"=="" goto :gitinit
-echo Pertama kali: masukkan alamat repository GitHub untuk web app.
-echo Contoh: https://github.com/namaanda/tdes-kabobs.git
-set /p REPO=Alamat repository: 
-if "%REPO%"=="" goto :noweb
+rem Alamat repository web app TDES - otomatis, tidak perlu diisi
+set "REPO=https://github.com/doni0792/tdes-kabobs.git"
+if not exist "github-repo.txt" goto :saverepo
+set "REPO2="
+set /p REPO2=<github-repo.txt
+echo %REPO2% | findstr /r /c:"^https://github\.com/[^/][^/]*/[^/][^/]*" >nul
+if not errorlevel 1 set "REPO=%REPO2%"
+:saverepo
 echo %REPO%> github-repo.txt
-:gitinit
+echo [OK] Repository: %REPO%
+:haverepo
+if exist ".git" goto :setremote
 git init -b main >nul
 git remote add origin %REPO%
+:setremote
+git remote set-url origin %REPO%
 git config user.name >nul 2>&1
 if errorlevel 1 git config user.name "TDES Deploy"
 git config user.email >nul 2>&1
@@ -134,8 +138,8 @@ echo [!] Git belum terpasang. Install dari https://git-scm.com/download/win
 echo     lalu jalankan file ini lagi untuk meng-upload web app.
 goto :done
 :gitfail
-echo [X] Upload ke GitHub gagal. Pastikan repository sudah dibuat di github.com,
-echo     alamatnya benar di github-repo.txt, dan Anda login saat jendela GitHub muncul.
+echo [X] Upload ke GitHub gagal. Pastikan repository sudah dibuat di github.com dan Anda login saat jendela GitHub muncul.
+echo     Alamat repository ada di file github-repo.txt.
 goto :end
 :nofolder
 echo [X] Folder supabase tidak ditemukan. Letakkan file .bat ini di folder TDES-Supabase.
