@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TDES — Tes Koneksi Supabase</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  *{box-sizing:border-box}body{font-family:Poppins,sans-serif;background:#f3f4f6;color:#383838;margin:0;padding:24px}
+  .card{max-width:620px;margin:0 auto 16px;background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+  h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:0 0 12px}p{font-size:13px;color:#6b7280;margin:0 0 14px}
+  label{display:block;font-size:12px;font-weight:600;margin:10px 0 4px}
+  input{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:9px;font:inherit;font-size:14px}
+  button{margin-top:14px;background:#D82C27;color:#fff;border:0;border-radius:9px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer}
+  button.dark{background:#383838}button:disabled{opacity:.5}
+  .log{font-family:ui-monospace,monospace;font-size:12px;background:#111827;color:#e5e7eb;border-radius:10px;padding:12px;white-space:pre-wrap;max-height:380px;overflow:auto}
+  .ok{color:#47AF48;font-weight:600}.bad{color:#D82C27;font-weight:600}.hide{display:none}
+  .bar{height:4px;background:#e5e7eb;border-radius:9px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;width:0;background:#D82C27;transition:width .3s}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>TDES × Supabase — Tes Koneksi</h1>
+  <p>Halaman uji untuk memastikan database, keamanan, dan aktivasi akun sudah berjalan di project Supabase Anda. Data tidak dikirim ke mana pun selain project Supabase Anda.</p>
+  <label>Project URL</label><input id="url" placeholder="https://xxxxxxxx.supabase.co">
+  <label>Publishable / anon key (BUKAN service_role / secret)</label><input id="key" placeholder="sb_publishable_... atau eyJhbGciOi...">
+  <button class="dark" id="bconn">1. Tes koneksi</button>
+</div>
+
+<div class="card">
+  <h2>2. Aktivasi / login akun</h2>
+  <label>NIK / username</label><input id="idf" placeholder="superadmin atau NIK">
+  <button class="dark" id="bcheck">Cek akun</button>
+  <div id="actBox" class="hide">
+    <label id="vlabel">Verifikasi</label><input id="ver">
+    <label>Password baru (min. 8 karakter, huruf + angka)</label><input id="pw1" type="password">
+    <button id="bact">Aktivasi & login</button>
+  </div>
+  <div id="loginBox" class="hide">
+    <label>Password</label><input id="pw" type="password">
+    <button id="blogin">Login</button>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+</div>
+
+<div class="card">
+  <h2>Hasil</h2>
+  <div class="log" id="log">Belum ada tes.</div>
+</div>
+
+<script>
+var $ = function (id) { return document.getElementById(id); };
+var sb = null, email = null;
+$('url').value = localStorage.getItem('tdes_sb_url') || '';
+$('key').value = localStorage.getItem('tdes_sb_key') || '';
+function log(t, cls) { var l = $('log'); if (l.textContent === 'Belum ada tes.') l.textContent = ''; var s = document.createElement('div'); if (cls) s.className = cls; s.textContent = t; l.appendChild(s); l.scrollTop = 1e9; }
+function prog(p) { $('bar').style.width = p + '%'; if (p >= 100) setTimeout(function () { $('bar').style.width = '0'; }, 800); }
+function client() {
+  var u = $('url').value.trim().replace(/\/+$/, ''), k = $('key').value.trim();
+  if (!/^https:\/\/.+\.supabase\.co$/.test(u)) { log('✗ Project URL harus seperti https://xxxx.supabase.co', 'bad'); return null; }
+  if (!k) { log('✗ Isi publishable/anon key.', 'bad'); return null; }
+  if (/service_role|sb_secret_/.test(k) || (k.split('.').length === 3 && /service_role/.test(atob(k.split('.')[1] || '')))) { log('✗ Itu SECRET / service_role key. Jangan dipakai di browser! Pakai publishable/anon key.', 'bad'); return null; }
+  localStorage.setItem('tdes_sb_url', u); localStorage.setItem('tdes_sb_key', k);
+  sb = supabase.createClient(u, k); return sb;
+}
+async function fn(body) {
+  var r = await sb.functions.invoke('auth-activate', { body: body });
+  if (r.error) { var j = null; try { j = await r.error.context.json(); } catch (e) { } throw new Error(j && j.error ? j.error : r.error.message); }
+  return r.data;
+}
+$('bconn').onclick = async function () {
+  if (!client()) return; prog(30);
+  var r = await sb.from('areas').select('id', { count: 'exact', head: true });
+  if (r.error && /does not exist|schema cache/.test(r.error.message)) log('✗ Tabel belum ada → jalankan file SQL migrasi di SQL Editor.', 'bad');
+  else if (r.error) log('• Database terhubung, akses tamu ditolak (benar, karena belum login): ' + r.error.message, 'ok');
+  else log('✓ Database terhubung. Tamu tidak melihat data: ' + (r.count || 0) + ' baris (harus 0).', r.count ? 'bad' : 'ok');
+  prog(70);
+  try { await fn({ identifier: 'superadmin', check: true }); log('✓ Edge Function auth-activate aktif.', 'ok'); }
+  catch (e) { log('✗ Edge Function auth-activate belum siap: ' + e.message, 'bad'); }
+  prog(100);
+};
+$('bcheck').onclick = async function () {
+  if (!sb && !client()) return; prog(40);
+  try {
+    var r = await fn({ identifier: $('idf').value, check: true }); email = r.email;
+    $('actBox').classList.toggle('hide', r.activated); $('loginBox').classList.toggle('hide', !r.activated);
+    $('vlabel').textContent = r.needs === 'CODE' ? 'Kode aktivasi (dari SQL: select activation_code from users ...)' : r.needs === 'NONE' ? 'Verifikasi (tidak diperlukan)' : '4 digit terakhir No. HP terdaftar';
+    log('✓ Akun ditemukan — ' + (r.activated ? 'sudah aktif, silakan login.' : 'belum aktif, lakukan aktivasi.'), 'ok');
+  } catch (e) { log('✗ ' + e.message, 'bad'); }
+  prog(100);
+};
+async function afterLogin() {
+  var b = await sb.rpc('session_bootstrap');
+  if (b.error) return log('✗ ' + b.error.message, 'bad');
+  if (!b.data) return log('✗ Login berhasil tetapi akun tidak aktif / tidak punya akses.', 'bad');
+  log('✓ Login berhasil sebagai ' + b.data.user.username, 'ok');
+  log('  Izin: ' + b.data.permissions.join(', '));
+  log('  Scope: ' + (b.data.scope.all ? 'Seluruh area' : JSON.stringify(b.data.scope)) + (b.data.participant_only ? ' (peserta)' : ''));
+  var t = ['areas', 'outlets', 'employees', 'roles', 'module_registry', 'assessment_question_options'];
+  for (var i = 0; i < t.length; i++) {
+    var r = await sb.from(t[i]).select('*', { count: 'exact', head: true });
+    log('  ' + t[i] + ': ' + (r.error ? 'ditolak (' + r.error.message + ')' : r.count + ' baris'));
+  }
+  log('Selesai. Tahap database & keamanan berjalan dengan baik.', 'ok');
+}
+$('bact').onclick = async function () {
+  prog(30);
+  try {
+    await fn({ identifier: $('idf').value, verification: $('ver').value, password: $('pw1').value });
+    log('✓ Aktivasi berhasil.', 'ok'); prog(60);
+    var s = await sb.auth.signInWithPassword({ email: email, password: $('pw1').value });
+    if (s.error) throw s.error;
+    await afterLogin();
+  } catch (e) { log('✗ ' + e.message, 'bad'); }
+  prog(100);
+};
+$('blogin').onclick = async function () {
+  prog(40);
+  var s = await sb.auth.signInWithPassword({ email: email, password: $('pw').value });
+  if (s.error) log('✗ Login gagal: ' + s.error.message, 'bad'); else await afterLogin();
+  prog(100);
+};
+</script>
+</body>
+</html>
