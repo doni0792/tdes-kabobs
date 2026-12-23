@@ -1,0 +1,13 @@
+supabase/.temp/
+supabase/.branches/
+.tdes/
+.env
+*.env
+*.local
+node_modules/
+dist/
+test/
+backend/
+build/
+web/
+sync-agent/
